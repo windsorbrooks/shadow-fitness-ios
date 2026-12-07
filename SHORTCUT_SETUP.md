@@ -35,11 +35,43 @@ Apple renames Shortcuts actions between iOS versions, so the names below may rea
 
 The first run asks you to allow the shortcut to read Health data. Tap **Allow**.
 
-## Run it every morning
+## Run the Shortcut automatically every morning
 
-Open **Shortcuts**, go to the **Automation** tab, tap **+**, and pick **Time of Day** (for example 6:00 AM daily) or **Wake Up**.
-Choose **Run Immediately** (or turn off "Ask Before Running"), then pick **Shadow Fitness Health**. The clipboard method can't open
-the app for you, so you'll still tap **Paste from clipboard** once each morning.
+This is only for the home-screen / Safari app. The native app in this repo reads Apple Health on its own and needs
+no Shortcut and no paste.
+
+The Shortcut can copy Health data to the clipboard on its own, but iOS will not let a web app silently read the
+clipboard. When you open Shadow Fitness, you still tap **Paste from clipboard** once. That is as automatic as the
+web app can get.
+
+**Health data is sealed while the iPhone is locked.** A 5:30 AM Time of Day run can fail or copy nothing if the
+phone has been locked overnight. Prefer the alarm-stopped or **Waking Up** trigger, or a time just after you usually
+unlock, then check once that the clipboard has data.
+
+Apple renames these menus between iOS versions, so the labels below may read slightly differently on your phone.
+
+1. Open **Shortcuts**, go to the **Automation** tab, and tap **+**. If the tab is empty, the button may say **New Automation**.
+2. **Pick a trigger:**
+   - **Time of Day:** set **5:30 AM**, **Repeat Weekly**, and tick Monday through Friday. Add a second automation for
+     weekends if you want those mornings too.
+   - Or **Alarm:** set to **Is Stopped** and the **Wake-up** alarm, so it runs when you stop the Sleep schedule alarm.
+     A **Sleep** trigger set to **Waking Up** is the same idea if you use a Sleep schedule.
+3. Choose **Run Immediately**, not **Run After Confirmation**, or the phone will wait for a tap while you sleep.
+   On iOS 27 the same choice may be a **Confirm Before Run** switch, which you turn off. On iOS 26, swipe up if
+   **Run Immediately** is just off the bottom of the Time of Day screen. On older iOS, turn off **Ask Before Running**
+   if that is what you see. You can turn off **Notify When Run** (or **Notify** on iOS 27) if you do not want a banner
+   each morning; keep it on while you test. Then tap **Next**.
+4. Select the existing **Shadow Fitness Health** shortcut (its tile under My Shortcuts, not a generic Health or
+   Shortcuts row), then tap **Done**.
+5. In the Automation list, confirm the toggle next to it is on. If the automation itself says **Don't Run**, switch it
+   back to **Run Immediately**. On iOS 27 the on-off control may be labeled **Automation**.
+6. **First-run prompts:** run the shortcut once by hand while the phone is unlocked. iOS may ask the shortcut to read
+   Sleep, Steps, Active Energy and Resting Energy. Tap **Allow**, and **Always Allow** if that is offered, so later
+   runs are not blocked. When you later tap **Paste from clipboard**, iOS may also ask the app to paste or to access
+   the clipboard. Allow that too.
+7. **Test it:** unlock the phone, open the automation in the list, and run it (some versions show a play or test
+   control; otherwise run the **Shadow Fitness Health** shortcut itself). Then open the home-screen app and tap
+   **Paste from clipboard**. You should see last night's sleep and today's steps.
 
 ## Backup: manual entry
 
