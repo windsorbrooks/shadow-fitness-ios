@@ -1,0 +1,12 @@
+{
+  "appId": "com.windsorbrooks.shadowfitness",
+  "appName": "Shadow Fitness",
+  "webDir": "www",
+  "backgroundColor": "#070b1a",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#070b1a",
+    "scheme": "Shadow Fitness",
+    "limitsNavigationsToAppBoundDomains": false
+  }
+}
